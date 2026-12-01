@@ -41,6 +41,9 @@ namespace DemonTidesAP
         public static ModelHelper APModel;
 
         public static bool CanUpdate = false;
+        public static bool left_shift_held = false;
+        public static bool right_shift_held = false;
+
 
         public static SaveDataManager saveDataManager;
 
@@ -140,14 +143,34 @@ namespace DemonTidesAP
 
             if (!CanUpdate || BeebzCharacterController == null) return;
 
-            if (Input.GetKeyDown(KeyCode.J) && Debug)
+            if (Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                left_shift_held = true;
+            }
+
+            if (Input.GetKeyDown(KeyCode.RightShift))
+            {
+                right_shift_held = true;
+            }
+
+            if (Input.GetKeyUp(KeyCode.LeftShift))
+            {
+                left_shift_held = false;
+            }
+
+            if (Input.GetKeyUp(KeyCode.RightShift))
+            {
+                right_shift_held = false;
+            }
+
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.J) && Debug)
             {
                 MelonLogger.Msg("testing AP notification");
                 notificationQueue.PushNotification($"<item name {notif_accumulator}>", $"<slot name {notif_accumulator}>");
                 notif_accumulator++;
             }
 
-            if (Input.GetKeyDown(KeyCode.K) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.K) && Debug)
             {
                 debug_unlocked = !debug_unlocked;
                 BatHelper.BatJumps = debug_unlocked ? 1 : 0;
@@ -161,12 +184,12 @@ namespace DemonTidesAP
                 ItemArrowHelper.CanUseArrow = debug_unlocked;
             }
 
-            if (Input.GetKeyDown(KeyCode.L) && Debug) 
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.L) && Debug) 
             {
                 BeebzCharacterController.AddVelocity(new Vector3(0, 100, 0));
             }
 
-            if (Input.GetKeyDown(KeyCode.B) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.B) && Debug)
             {
                 LoggerInstance.Msg("Giving Items.");
                 foreach (ItemData item in PlatformManager.Instance.allItems)
@@ -180,23 +203,23 @@ namespace DemonTidesAP
                 GiveItem("0ebe45b0-fa09-4fb6-aef3-691c2a71de21");
             }
 
-            if (Input.GetKeyDown(KeyCode.Z) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.Z) && Debug)
             {
                 BatHelper.BatJumps = 1 - BatHelper.BatJumps;
                 BatHelper.AssertBatJumps();
             }
 
-            if (Input.GetKeyDown(KeyCode.X) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.X) && Debug)
             {
                 SpinHelper.SpinUnlocked = !SpinHelper.SpinUnlocked;
             }
 
-            if (Input.GetKeyDown(KeyCode.C) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.C) && Debug)
             {
                 SnakeHelper.SnakeUnlocked = !SnakeHelper.SnakeUnlocked;
             }
 
-            if (Input.GetKeyDown(KeyCode.V) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.V) && Debug)
             {
                 BoostHelper.BoostUnlocked = !BoostHelper.BoostUnlocked;
                 BoostHelper.BatBoostUnlocked = !BoostHelper.BatBoostUnlocked;
@@ -204,7 +227,7 @@ namespace DemonTidesAP
             }
 
 
-            if (Input.GetKeyDown(KeyCode.N) && Debug) 
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.N) && Debug) 
             {
                 foreach(string key in HexUISection.entries._keys)
                 {
@@ -401,6 +424,39 @@ namespace DemonTidesAP
 
             Core.APReportCollectedLocation(id);
         }
+
+        public static void UnlockRegion(Region region)
+        {
+            string id = "";
+            switch(region){
+                case Region.Lokitana:
+                    id = "Level_Ruins_10_Runa";
+                    break;
+                case Region.Shiverbeak:
+                    id = "Narrative_Frigid_1_RunaCannon";
+                    break;
+                case Region.Thunitar:
+                    id = "Narrative_Golden_1_RunaCannon2";
+                    break;
+                case Region.RagnarsCastle:
+                    id = "Level_Special_RagnarCastle";
+                    break;
+                case Region.VindrasSkies:
+                    id = "Level_Special_VindraSkies";
+                    break;
+            }
+
+            saveDataManager.CurrentSaveData.SetWorldState(id, true);
+        }
+    }
+
+    public enum Region
+    {
+        Lokitana,
+        Shiverbeak,
+        Thunitar,
+        RagnarsCastle,
+        VindrasSkies
     }
 }
 
