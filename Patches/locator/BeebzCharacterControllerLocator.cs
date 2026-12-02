@@ -11,7 +11,7 @@ public static class BeebzCharacterControllerLocator
 {
     static void Postfix(BeebzCharacterController __instance)
     {
-        Core.BeebzCharacterController = __instance;
+        Core.beebzCharacterController = __instance;
         BatHelper.AssertBatJumps();
         Core.CanUpdate = true;
     }

@@ -49,7 +49,7 @@ namespace DemonTidesAP
 
         public static TalismanInformationSectionUI HexUISection;
 
-        public static BeebzCharacterController BeebzCharacterController;
+        public static BeebzCharacterController beebzCharacterController;
 
         public static bool debug_unlocked = true;
 
@@ -69,6 +69,8 @@ namespace DemonTidesAP
         public static List<GearBitZone> GearBitZoneList = new List<GearBitZone>();
 
         public static int TotalSlots;
+
+        public static bool deathLinkRecieved = false;
 
         public static IEnumerator LoadAssetBundle()
         {
@@ -141,7 +143,7 @@ namespace DemonTidesAP
                 }
             }
 
-            if (!CanUpdate || BeebzCharacterController == null) return;
+            if (!CanUpdate || beebzCharacterController == null) return;
 
             if (Input.GetKeyDown(KeyCode.LeftShift))
             {
@@ -186,7 +188,7 @@ namespace DemonTidesAP
 
             if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.L) && Debug) 
             {
-                BeebzCharacterController.AddVelocity(new Vector3(0, 100, 0));
+                beebzCharacterController.AddVelocity(new Vector3(0, 100, 0));
             }
 
             if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.B) && Debug)
@@ -447,6 +449,19 @@ namespace DemonTidesAP
             }
 
             saveDataManager.CurrentSaveData.SetWorldState(id, true);
+        }
+
+        public static void OnDeathLinkRecieved()
+        {
+            deathLinkRecieved = true;
+            beebzCharacterController.OnHealthFullyDepleted(new Vector3(0, 0, 0));
+        }
+
+        public static void SendDeathLink()
+        {
+            if (deathLinkRecieved) return;
+
+            //TODO: add AP integration
         }
     }
 

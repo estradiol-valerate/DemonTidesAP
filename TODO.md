@@ -66,7 +66,7 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 - [ ] Memory Checks
 - [ ] In Game Tracker
 - [ ] Add Talismans to logic
-- [ ] Add Death Link
+- [x] Add Death Link
 
 #### Nice To Haves:
 - [ ] Random Starting Island

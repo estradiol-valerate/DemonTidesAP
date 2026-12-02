@@ -9,9 +9,9 @@ public static class SnakePatch
 {
     static bool Prefix(ref bool __result)
     {
-        bool is_snake = (Core.BeebzCharacterController.GetCurrentForm() == BeebzCharacterController.FormState.Snake);
-        bool in_challenge = Core.BeebzCharacterController.challenges.currentChallenge != null;
-        if (!(Core.Connected && !is_snake && !SnakeHelper.SnakeUnlocked && !(Core.BeebzCharacterController.InWater && !in_challenge)))
+        bool is_snake = (Core.beebzCharacterController.GetCurrentForm() == BeebzCharacterController.FormState.Snake);
+        bool in_challenge = Core.beebzCharacterController.challenges.currentChallenge != null;
+        if (!(Core.Connected && !is_snake && !SnakeHelper.SnakeUnlocked && !(Core.beebzCharacterController.InWater && !in_challenge)))
             return true;
 
         __result = false;
