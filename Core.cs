@@ -461,6 +461,7 @@ namespace DemonTidesAP
         {
             if (deathLinkRecieved) return;
 
+            if (Core.Debug) Core.Logger.Msg("Death Detected");
             //TODO: add AP integration
         }
     }

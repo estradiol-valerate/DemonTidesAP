@@ -7,10 +7,18 @@ namespace DemonTidesAP.Patches;
 [HarmonyPatch(typeof(BeebzCharacterController), "OnHealthFullyDepleted")]
 public static class OnKilled
 {
+    public static DateTime lastDeath = DateTime.MinValue;
+
     static void Postfix(ref BeebzCharacterController __instance)
     {
-        if(Core.Debug) Core.Logger.Msg("Death Detected");
-        Core.SendDeathLink();
-        Core.deathLinkRecieved = false;
+        DateTime now = DateTime.Now;
+
+        if (now - lastDeath > TimeSpan.FromSeconds(1))
+        {
+            Core.SendDeathLink();
+            Core.deathLinkRecieved = false;
+        }
+
+        lastDeath = now;
     }
 }
