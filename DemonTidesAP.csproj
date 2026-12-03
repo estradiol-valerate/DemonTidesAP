@@ -14,6 +14,10 @@
 		<LangVersion>latest</LangVersion>
 		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
+	<ItemGroup>
+	  <EmbeddedResource Remove="Patches\Tests\**" />
+	  <None Remove="Patches\Tests\**" />
+	</ItemGroup>
 
 	<ItemGroup> 
 	  <Reference Include="0Harmony">
@@ -96,6 +100,7 @@
 		<Compile Include="Patches\CheckDetection\ChallengesCompleteChallengePatch.cs" />
 		<Compile Include="Patches\CheckDetection\ChestOpenPatch.cs" />
 		<Compile Include="ConnectMenu.cs" />
+		<Compile Include="Patches\CheckDetection\IslandDiscoveredPatch.cs" />
 		<Compile Include="Patches\CheckDetection\VindraPatch.cs" />
 		<Compile Include="Patches\IslandLockerPatch.cs" />
 		<Compile Include="Patches\locator\DisplayItemLocator.cs" />
@@ -119,10 +124,6 @@
 
 	<ItemGroup>
 	  <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="Patches\Tests\" />
 	</ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">

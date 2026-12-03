@@ -421,6 +421,7 @@ namespace DemonTidesAP
         {
             if (Core.Debug) Logger.Msg($"Check Detected: {check_name}");
 
+            if(!Connected) return;
             long id = Core.session.Locations.GetLocationIdFromName(Core.GameName, check_name);
             if (id == -1) return;
 

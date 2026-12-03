@@ -61,7 +61,7 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 #### Features:
 - [ ] All win cons implemented 
 - [x] Locked Islands and Island Unlock Items
-- [ ] Island Discovered Check
+- [x] Island Discovered Check
 - [ ] Variable Starting Health
 - [ ] Memory Checks
 - [ ] In Game Tracker
