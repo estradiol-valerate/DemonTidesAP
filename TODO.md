@@ -19,7 +19,7 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 ### Items:
 - [ ] 2 Max HP Boosts
 - [x] 3 Talisman slots
-- [ ] Island Unlock
+- [x] Island Unlock
 
 ### Logic Changes:
 - [x] Remove tutorial
@@ -37,9 +37,9 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 - [x] Get all gears and complete Vindra's Skies
 
 ### Other Checks:
-- [ ] Discover Islands (at least for the ones with no checks)
+- [x] Discover Islands (at least for the ones with no checks)
 - [x] Boss fights
-- [ ] Memories
+- [x] Memories
 - [ ] Shop Items
 - [ ] Optional optica shuffle*
 - [ ] Region unlocks (still requires certain amount of gears)
@@ -51,7 +51,7 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 ### Misc Features
 - [ ] In Game Tracker
 - [ ] Add Talismans to logic
-- [ ] Add Death Link
+- [x] Add Death Link
 
 ### v0.2.0 Requirments:
 #### Refactors:
@@ -63,7 +63,7 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 - [x] Locked Islands and Island Unlock Items
 - [x] Island Discovered Check
 - [ ] Variable Starting Health
-- [ ] Memory Checks
+- [x] Memory Checks
 - [ ] In Game Tracker
 - [ ] Add Talismans to logic
 - [x] Add Death Link
