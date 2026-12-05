@@ -101,6 +101,7 @@
 		<Compile Include="Patches\CheckDetection\ChestOpenPatch.cs" />
 		<Compile Include="ConnectMenu.cs" />
 		<Compile Include="Patches\CheckDetection\IslandDiscoveredPatch.cs" />
+		<Compile Include="Patches\CheckDetection\MemoryCheckDetection.cs" />
 		<Compile Include="Patches\CheckDetection\VindraPatch.cs" />
 		<Compile Include="Patches\IslandLockerPatch.cs" />
 		<Compile Include="Patches\locator\DisplayItemLocator.cs" />
