@@ -72,6 +72,10 @@ namespace DemonTidesAP
 
         public static bool deathLinkRecieved = false;
 
+        public static bool RandomStartingIslandEnabled = false;
+        public static string RandomStartingIslandName = "";
+        public static bool savingRenabled = true;
+
         public static IEnumerator LoadAssetBundle()
         {
             // put the "demon_tides_ap" asset bundle file in the Mods folder next to the dll
@@ -144,6 +148,12 @@ namespace DemonTidesAP
             }
 
             if (!CanUpdate || beebzCharacterController == null) return;
+
+            if (!titleMenuActive && !savingRenabled && beebzCharacterController.IsGrounded)
+            {
+                saveDataManager.CurrentSaveData.SetWorldState("8b8ded11-4746-4b96-b625-14f8dbf710be", true);
+                savingRenabled = true;
+            }
 
             if (Input.GetKeyDown(KeyCode.LeftShift))
             {

@@ -113,6 +113,7 @@
 		<Compile Include="Patches\locator\NotificationUILocator.cs" />
 		<Compile Include="Patches\locator\SaveDataManagerLocator.cs" />
 		<Compile Include="Patches\OnKilled.cs" />
+		<Compile Include="Patches\RandomStartingIsland.cs" />
 		<Compile Include="Patches\RewardMenuExitPatch.cs" />
 		<Compile Include="Patches\RewardMenuSetPatch.cs" />
 		<Compile Include="Patches\locator\TittleMenuLocator.cs" />
