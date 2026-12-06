@@ -69,7 +69,7 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 - [x] Add Death Link
 
 #### Nice To Haves:
-- [ ] Random Starting Island
+- [x] Random Starting Island
 - [ ] Region Unlocks (Check and Item)
 - [ ] Shop Checks
 - [ ] Boss Fight Trigger (Checks and Items)

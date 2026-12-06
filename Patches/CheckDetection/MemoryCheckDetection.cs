@@ -10,9 +10,7 @@ public static class MemoryCheckDetection
 {
     static void Postfix(Cutscene __instance)
     {
-        Core.Logger.Msg("Im here");
         if(!Regex.IsMatch(__instance.name, "^Cutscene_RagnarFlashback.$")) return;
-        Core.Logger.Msg("Im here2");
 
         char num = __instance.name[__instance.name.Length - 1];
         string check_name = "";

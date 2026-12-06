@@ -15,6 +15,7 @@ public static class IslandDiscoveredPatch
 {
     static void Postfix(SaveData __instance, string id)
     {
+        Core.Logger.Msg($"id detected: {id}");
         if (!IslandLockingHelper.IDstoNames.ContainsKey(id)) return;
 
         string check_name = $"{IslandLockingHelper.IDstoNames[id]} Discovered";
