@@ -475,6 +475,29 @@ namespace DemonTidesAP
             if (Core.Debug) Core.Logger.Msg("Death Detected");
             //TODO: add AP integration
         }
+
+        public static void UnlockBoss(Boss boss) 
+        {
+            SaveData current_save = saveDataManager.CurrentSaveData;
+            switch (boss)
+            {
+                case Boss.Jester:
+                    //TODO
+                    break;
+
+                case Boss.Tridentarius:
+                    current_save.SetWorldState("Region_FrigidPeaks_85fc6df5-36f4-4628-a6cb-084c958906d3", true);
+                    current_save.SetWorldState("Region_FrigidPeaks_48b34028-ef31-4927-a98c-7e006ee5ffe8", true);
+                    current_save.SetWorldState("Region_FrigidPeaks_c8ec375c-fbaa-4db4-89cb-a1fe116a3c4d", true);
+                    break;
+
+                case Boss.Roc:
+                    //TODO
+                    break;
+
+            }
+        }
+
     }
 
     public enum Region
@@ -484,6 +507,13 @@ namespace DemonTidesAP
         Thunitar,
         RagnarsCastle,
         VindrasSkies
+    }
+
+    public enum Boss
+    {
+        Jester,
+        Tridentarius,
+        Roc
     }
 }
 

@@ -1,0 +1,75 @@
+Juicery Lever:
+	Level_Ruins_13_Jester2_7e3154a1-0284-4b3f-80fc-869d8585ead2
+	Level_Ruins_13_Jester2_e6396939-a197-479a-9774-6e6b81bca873
+	Level_Ruins_13_Jester2_e6396939-a197-479a-9774-6e6b81bca873
+
+Hatchery First Egg:
+	Level_Ruins_14_Jester3_24d9127c-a2fc-4b77-85eb-1980da5c3471
+	Level_Ruins_14_Jester3_a486fb45-7dfb-4ee5-a101-0644feece2a2
+
+Hatchery Second Egg: ???
+	Level_Ruins_14_Jester3_a140a144-1ec3-41a6-8324-6e8cb73fd1c4
+	Level_Ruins_14_Jester3_92b99749-6b76-4cd6-80fe-cf8c9769e53d
+	Level_Ruins_14_Jester3_1fd9ef1c-1ea6-4519-87b5-5a122f82e850
+	Level_Ruins_14_Jester3_1fd9ef1c-1ea6-4519-87b5-5a122f82e850
+	Level_Ruins_14_Jester3_f90faba3-5980-421e-a36d-de0ff6e53e8e
+
+Minery Gravity Tower:
+	Level_Ruins_12_Jester1_978e20ec-0637-4d04-9157-a4034b4de08f
+	Level_Ruins_12_Jester1_b2f89c80-ab43-4d6f-8f2e-faf17b04ced5
+
+Minery Tower:
+	Level_Ruins_12_Jester1_8cf08b6c-06ea-4570-b54d-139a7b213572
+	Level_Ruins_12_Jester1_24ac361f-a44c-437a-8a2a-ab5883203b50
+
+Minery Gravity:
+	Level_Ruins_12_Jester1_36d2a303-351d-4881-9875-0012849a86fb
+	Level_Ruins_12_Jester1_3c9e6a0c-f3af-46cf-ac02-b498c4aadd05
+	Level_Ruins_12_Jester1_ddfdd23f-7d6e-44e8-8492-2ba633547228
+	Level_Ruins_12_Jester1_ddfdd23f-7d6e-44e8-8492-2ba633547228
+
+Gian't Fire lever:
+	* Region_FrigidPeaks_85fc6df5-36f4-4628-a6cb-084c958906d3
+	88e03f3b-f99d-44cc-afb5-6953c54b710d
+	Region_FrigidPeaks_1062fe87-ae9c-4182-900e-42c817d0acbb
+
+Red Forest Lever:
+	* Region_FrigidPeaks_48b34028-ef31-4927-a98c-7e006ee5ffe8
+	c2250cbc-62ad-4cb2-99cb-b5fb085574c8
+	Region_FrigidPeaks_a4593b12-a4e1-46ea-b6a4-2198fbf74ceb
+
+King's Landing Lever:
+	* Region_FrigidPeaks_c8ec375c-fbaa-4db4-89cb-a1fe116a3c4d
+	7fbf2114-4f39-43ef-ba3a-791736e457ff
+	Region_FrigidPeaks_7bcbf486-b6d6-44a6-93ac-ec074fdcb5e0
+
+Avian Gaol Last Cage:
+	Lokian_BirdGaol_2-1
+	Level_Golden_11_BirdGaol_49ee43c0-c06a-4d28-8c78-77d10f98783b
+	Level_Golden_11_BirdGaol_9a4b18c1-fbe7-45b7-8344-a1de18f2a26a
+	Lokian_BirdGaol_2-2
+
+Avian Gaol Second Cage:
+	Lokian_BirdGaol_3-1
+	Level_Golden_11_BirdGaol_298a8f9a-fe6e-4cda-847b-7a50607b6bd8
+	Level_Golden_11_BirdGaol_a10cd0fe-8ebb-498c-8d59-b454fb8e99bd
+	Lokian_BirdGaol_3-2
+
+Avian Gaol First Cage:
+	Lokian_BirdGaol_1-1
+	Level_Golden_11_BirdGaol_32329f2e-920b-465a-b8cb-bc47b1ff89bb
+	Level_Golden_11_BirdGaol_5b52f243-8f1c-4045-a090-13cb2b44873b
+	Level_Golden_11_BirdGaol_1b0d3770-968b-4122-b617-a6a242032060
+	Lokian_BirdGaol_1-2
+	Level_Golden_11_BirdGaol_1b0d3770-968b-4122-b617-a6a242032060
+
+TarTar Village Fight:
+	Level_Golden_15_MushroomVillage_ba3058f1-49e0-4c94-a73f-fca9d596304d
+	Level_Golden_15_MushroomVillage_4eaafde2-eaaa-4622-b89b-6ccd6a5a73a5
+	Level_Golden_15_MushroomVillage_136c1ca9-a233-410a-843a-26e42dc83389
+	Level_Golden_15_MushroomVillage_136c1ca9-a233-410a-843a-26e42dc83389
+	d528c39a-b536-48a1-9c9d-b865f106373d
+
+Naval Conflict Fight:
+	958f080b-6985-4ac4-a1f5-29016e87892e
+	Micro_Golden_5_ShipBattle_386fe76d-b27b-489d-865e-32095e1496bd
