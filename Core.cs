@@ -75,6 +75,7 @@ namespace DemonTidesAP
         public static bool RandomStartingIslandEnabled = false;
         public static string RandomStartingIslandName = "";
         public static bool savingRenabled = true;
+        public static bool ActivatingBoss = false;
 
         public static IEnumerator LoadAssetBundle()
         {
@@ -479,10 +480,12 @@ namespace DemonTidesAP
         public static void UnlockBoss(Boss boss) 
         {
             SaveData current_save = saveDataManager.CurrentSaveData;
+            ActivatingBoss = true;
             switch (boss)
             {
+                
                 case Boss.Jester:
-                    //TODO
+                    current_save.SetWorldState("2773652e-19f8-4f80-8d32-218614bf4fce", true);
                     break;
 
                 case Boss.Tridentarius:
@@ -492,10 +495,11 @@ namespace DemonTidesAP
                     break;
 
                 case Boss.Roc:
-                    //TODO
+                    current_save.SetWorldState("4ad6679e-6327-4fc0-b018-473648c7314c", true);
                     break;
 
             }
+            ActivatingBoss = false;
         }
 
     }
