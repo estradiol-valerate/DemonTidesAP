@@ -72,7 +72,7 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 - [x] Random Starting Island
 - [ ] Region Unlocks (Check and Item)
 - [ ] Shop Checks
-- [ ] Boss Fight Trigger (Checks and Items)
+- [x] Boss Fight Trigger (Checks and Items)
 
 
 ²Have to find a way to still allow travel to other islands. Potential ways include: Finding runa in the region, automatic fast travel unlock(with at least 1 island to fast travel to) when gear threshold is hit.
