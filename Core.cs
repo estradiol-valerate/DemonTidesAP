@@ -75,6 +75,7 @@ namespace DemonTidesAP
         public static bool RandomStartingIslandEnabled = false;
         public static string RandomStartingIslandName = "";
         public static bool savingRenabled = true;
+        public static bool ActivatingBoss = false;
 
         public static IEnumerator LoadAssetBundle()
         {
@@ -475,6 +476,32 @@ namespace DemonTidesAP
             if (Core.Debug) Core.Logger.Msg("Death Detected");
             //TODO: add AP integration
         }
+
+        public static void UnlockBoss(Boss boss) 
+        {
+            SaveData current_save = saveDataManager.CurrentSaveData;
+            ActivatingBoss = true;
+            switch (boss)
+            {
+                
+                case Boss.Jester:
+                    current_save.SetWorldState("2773652e-19f8-4f80-8d32-218614bf4fce", true);
+                    break;
+
+                case Boss.Tridentarius:
+                    current_save.SetWorldState("Region_FrigidPeaks_85fc6df5-36f4-4628-a6cb-084c958906d3", true);
+                    current_save.SetWorldState("Region_FrigidPeaks_48b34028-ef31-4927-a98c-7e006ee5ffe8", true);
+                    current_save.SetWorldState("Region_FrigidPeaks_c8ec375c-fbaa-4db4-89cb-a1fe116a3c4d", true);
+                    break;
+
+                case Boss.Roc:
+                    current_save.SetWorldState("4ad6679e-6327-4fc0-b018-473648c7314c", true);
+                    break;
+
+            }
+            ActivatingBoss = false;
+        }
+
     }
 
     public enum Region
@@ -484,6 +511,13 @@ namespace DemonTidesAP
         Thunitar,
         RagnarsCastle,
         VindrasSkies
+    }
+
+    public enum Boss
+    {
+        Jester,
+        Tridentarius,
+        Roc
     }
 }
 
