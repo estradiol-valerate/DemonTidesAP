@@ -93,6 +93,7 @@
 		<Compile Include="Helpers\NotificationQueue.cs" />
 		<Compile Include="Helpers\SnakeHelper.cs" />
 		<Compile Include="Helpers\SpinHelper.cs" />
+		<Compile Include="Helpers\TrackerHelper.cs" />
 		<Compile Include="Patches\Abilities\BoostPatch.cs" />
 		<Compile Include="Patches\Abilities\SnakePatch.cs" />
 		<Compile Include="Patches\Abilities\SpinPatch.cs" />
@@ -107,12 +108,14 @@
 		<Compile Include="Patches\IslandLockerPatch.cs" />
 		<Compile Include="Patches\locator\DisplayItemLocator.cs" />
 		<Compile Include="Patches\locator\BeebzCharacterControllerLocator.cs" />
+		<Compile Include="Patches\locator\GameMenuLocator.cs" />
 		<Compile Include="Patches\locator\GearBitZoneDestroyed.cs" />
 		<Compile Include="Patches\locator\GearBitZoneLocator.cs" />
 		<Compile Include="Patches\locator\RewardMenuLocator.cs" />
 		<Compile Include="Patches\ItemArrowPatch.cs" />
 		<Compile Include="Patches\locator\NotificationUILocator.cs" />
 		<Compile Include="Patches\locator\SaveDataManagerLocator.cs" />
+		<Compile Include="Patches\locator\WorldMapAreaMarkerManagerLocator.cs" />
 		<Compile Include="Patches\OnKilled.cs" />
 		<Compile Include="Patches\RandomStartingIsland.cs" />
 		<Compile Include="Patches\RewardMenuExitPatch.cs" />

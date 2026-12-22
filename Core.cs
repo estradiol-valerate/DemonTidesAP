@@ -12,6 +12,7 @@ using System.Collections;
 using UnityEngine;
 using static MelonLoader.MelonLogger;
 using System.Reflection;
+using UnityEngine.Playables;
 
 [assembly: MelonInfo(typeof(DemonTidesAP.Core), "DemonTidesAP", "0.1.2", "estradiol-valerate, RobertSPratley, TRPG0", null)]
 [assembly: MelonGame("Fabraz", "Demon Tides")]
@@ -76,6 +77,10 @@ namespace DemonTidesAP
         public static string RandomStartingIslandName = "";
         public static bool savingRenabled = true;
         public static bool ActivatingBoss = false;
+
+        public static WorldMapAreaMarkerManager worldMapAreaMarkerManager;
+        public static GameMenu gameMenu;
+        public static bool game_menu_active = false;
 
         public static IEnumerator LoadAssetBundle()
         {
@@ -257,6 +262,20 @@ namespace DemonTidesAP
 
                 
             }
+
+            if (gameMenu == null) return;
+            if ((gameMenu.menuOpened != game_menu_active && gameMenu.menuOpened))
+            {
+                if (worldMapAreaMarkerManager.areaMarkerMap.ContainsKey("a"))
+                {
+                    worldMapAreaMarkerManager.OnProgressionStateChanged("a", true);
+                }
+                else
+                {
+                    worldMapAreaMarkerManager.AddAreaMarker("a", new Vector3(0, 0, 0), 100);
+                }
+            }
+            game_menu_active = gameMenu.menuOpened;
         }
 
         public static void GiveItem(string id)
@@ -502,6 +521,28 @@ namespace DemonTidesAP
             ActivatingBoss = false;
         }
 
+        public static string MakeAreaMarker(float x, float y, float r)
+        {
+            WorldMapAreaMarker mam = WorldMapAreaMarker.CreateInstance<WorldMapAreaMarker>();
+            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
+
+            worldMapAreaMarkerManager.globalMarkers.marker.Add(mam);
+            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
+
+            mam.center = new Vector3(x, 0, y);
+            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
+
+            mam.radius = r;
+            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
+
+            string id = mam.GetProgressionID();
+            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
+
+            worldMapAreaMarkerManager.AddAreaMarker(id, mam.center, mam.radius);
+            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
+
+            return id;
+        }
     }
 
     public enum Region
