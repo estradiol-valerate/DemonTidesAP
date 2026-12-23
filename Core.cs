@@ -13,7 +13,7 @@ using UnityEngine;
 using static MelonLoader.MelonLogger;
 using System.Reflection;
 
-[assembly: MelonInfo(typeof(DemonTidesAP.Core), "DemonTidesAP", "0.1.2", "estradiol-valerate, RobertSPratley, TRPG0", null)]
+[assembly: MelonInfo(typeof(DemonTidesAP.Core), "DemonTidesAP", "0.1.3", "estradiol-valerate, RobertSPratley, TRPG0", null)]
 [assembly: MelonGame("Fabraz", "Demon Tides")]
 
 namespace DemonTidesAP
@@ -35,10 +35,6 @@ namespace DemonTidesAP
 
         public static RewardMenu rewardMenu;
 
-        public static ItemData DisplayItem;
-        public static string DisplayItemID = "0d90281d-ff36-4c50-8fb5-40c672da5916";
-        public static ModelHelper DefaultModel;
-        public static ModelHelper APModel;
 
         public static bool CanUpdate = false;
         public static bool left_shift_held = false;
@@ -262,7 +258,12 @@ namespace DemonTidesAP
         public static void GiveItem(string id)
         {
             SaveData CurrentSave = saveDataManager.CurrentSaveData;
-            if (CurrentSave.randomizerDictionary.ContainsKey(id)) CurrentSave.randomizerDictionary[id] = "1";
+            string original_id = "";
+            if (CurrentSave.randomizerDictionary.ContainsKey(id)) 
+            {
+                original_id = CurrentSave.randomizerDictionary[id];
+                CurrentSave.randomizerDictionary[id] = "1"; 
+            }
 
             PlatformManager platformManager = PlatformManager.Instance;
             UnlockItem unlock = new UnlockItem();
@@ -273,8 +274,7 @@ namespace DemonTidesAP
             unlock.data = itemData;
             unlock.Unlock();
 
-            if (CurrentSave.randomizerDictionary.ContainsKey(id)) CurrentSave.randomizerDictionary[id] = DisplayItemID;
-            itemData.locationDescriptionContent = original_locationDescriptionContent;
+            if (CurrentSave.randomizerDictionary.ContainsKey(id)) CurrentSave.randomizerDictionary[id] = original_id;
         }
 
         public static void GiveAPItem(string ItemName)
@@ -324,13 +324,6 @@ namespace DemonTidesAP
                         break;
                 }
             }
-        }
-
-        public static void SetDisplayItem(ModelHelper model, string header_text, string footer_text)
-        {
-            model.SetDisplayModel();
-            DisplayItem.flavorContent = header_text;
-            DisplayItem.locationDescriptionContent = footer_text;
         }
 
         public static void OnItemReceived(ReceivedItemsHelper helper)
@@ -427,16 +420,18 @@ namespace DemonTidesAP
             ScoutedItems = new Dictionary<long, ScoutedItemInfo>(task.Result);
         }
 
-        
         public static void LocationDetected(string check_name)
         {
-            if (Core.Debug) Logger.Msg($"Check Detected: {check_name}");
-
-            if(!Connected) return;
             long id = Core.session.Locations.GetLocationIdFromName(Core.GameName, check_name);
             if (id == -1) return;
 
             Core.APReportCollectedLocation(id);
+            if (Core.ScoutedItems.Keys.Contains(id))
+            {
+                ScoutedItemInfo iteminfo = Core.ScoutedItems[id];
+                notificationQueue.PushNotification($"You Found {iteminfo.ItemName}", $"For {iteminfo.Player}");
+                
+            }
         }
 
         public static void UnlockRegion(Region region)
