@@ -35,10 +35,6 @@ namespace DemonTidesAP
 
         public static RewardMenu rewardMenu;
 
-        public static ItemData DisplayItem;
-        public static string DisplayItemID = "0d90281d-ff36-4c50-8fb5-40c672da5916";
-        public static ModelHelper DefaultModel;
-        public static ModelHelper APModel;
 
         public static bool CanUpdate = false;
 
@@ -226,7 +222,12 @@ namespace DemonTidesAP
         public static void GiveItem(string id)
         {
             SaveData CurrentSave = saveDataManager.CurrentSaveData;
-            if (CurrentSave.randomizerDictionary.ContainsKey(id)) CurrentSave.randomizerDictionary[id] = "1";
+            string original_id = "";
+            if (CurrentSave.randomizerDictionary.ContainsKey(id)) 
+            {
+                original_id = CurrentSave.randomizerDictionary[id];
+                CurrentSave.randomizerDictionary[id] = "1"; 
+            }
 
             PlatformManager platformManager = PlatformManager.Instance;
             UnlockItem unlock = new UnlockItem();
@@ -235,7 +236,7 @@ namespace DemonTidesAP
             unlock.data = itemData;
             unlock.Unlock();
 
-            if (CurrentSave.randomizerDictionary.ContainsKey(id)) CurrentSave.randomizerDictionary[id] = DisplayItemID;
+            if (CurrentSave.randomizerDictionary.ContainsKey(id)) CurrentSave.randomizerDictionary[id] = original_id;
         }
 
         public static void GiveAPItem(string ItemName)
@@ -282,13 +283,6 @@ namespace DemonTidesAP
                         break;
                 }
             }
-        }
-
-        public static void SetDisplayItem(ModelHelper model, string header_text, string footer_text)
-        {
-            model.SetDisplayModel();
-            DisplayItem.flavorContent = header_text;
-            DisplayItem.locationDescriptionContent = footer_text;
         }
 
         public static void OnItemReceived(ReceivedItemsHelper helper)
@@ -385,76 +379,6 @@ namespace DemonTidesAP
             ScoutedItems = new Dictionary<long, ScoutedItemInfo>(task.Result);
         }
 
-        public static void SetDisplayItemFromAPItem(ScoutedItemInfo iteminfo)
-        {
-            Logger.Msg($"You Found: {iteminfo.ItemDisplayName}");
-
-            if (iteminfo.Player.Name == Core.PlayerName)
-            {
-                if (ItemIDHelper.NamestoIDs.ContainsKey(iteminfo.ItemName)) 
-                {
-                    ItemData item = PlatformManager.Instance.GetItem(ItemIDHelper.NamestoIDs[iteminfo.ItemName]);
-                    ModelHelper model = new ModelHelper(item);
-                    Core.SetDisplayItem(model, item.flavorContent, item.locationDescriptionContent);
-                } else
-                {
-                    switch (iteminfo.ItemName) 
-                    {
-                        case var _ when BatHelper.name == iteminfo.ItemName:
-                            Core.SetDisplayItem(APModel, "You Found The Bat Form", "Now Get Jumpin.");
-                            break;
-                        case var _ when BoostHelper.name == iteminfo.ItemName:
-                            Core.SetDisplayItem(APModel, "You Found Boosting", "Go Kick Some Ass.");
-                            break;
-                        case var _ when CheckpointHelper.name == iteminfo.ItemName:
-                            Core.SetDisplayItem(APModel, "You Found The CheckPoint", "Placed A CheckPoint?"); ;
-                            break;
-                        case var _ when ItemArrowHelper.name == iteminfo.ItemName:
-                            Core.SetDisplayItem(APModel, "You Found The Item Arrow", "Meh.");
-                            break;
-                        case var _ when SnakeHelper.name == iteminfo.ItemName:
-                            Core.SetDisplayItem(APModel, "You Found The Snake Form", "Rolling Around At The Speed of Sound");
-                            break;
-                        case var _ when SpinHelper.name == iteminfo.ItemName:
-                            Core.SetDisplayItem(APModel, "You Found The Spin Form", "I'm Getting Dizzy");
-                            break;
-                        case var _ when "Golden Gear" == iteminfo.ItemName:
-                            foreach (ItemData item_data in PlatformManager.Instance.allItems)
-                            {
-                                if(item_data.nameContent == "Golden Gear" && !GearShown.Contains(item_data.internalId))
-                                {
-                                    GearShown.Add(item_data.internalId);
-                                    ModelHelper gearmodel = new ModelHelper(item_data);
-                                    Core.SetDisplayItem(gearmodel, item_data.flavorContent, item_data.locationDescriptionContent);
-                                    break;
-                                }
-                            }
-                            break;
-                        case var _ when "Talisman Slot" == iteminfo.ItemName:
-                            foreach (ItemData item_data in PlatformManager.Instance.allItems)
-                            {
-                                if (item_data.nameContent == "Talisman Slot" && !GearShown.Contains(item_data.internalId))
-                                {
-                                    GearShown.Add(item_data.internalId);
-                                    ModelHelper model = new ModelHelper(item_data);
-                                    Core.SetDisplayItem(model, item_data.flavorContent, item_data.locationDescriptionContent);
-                                    break;
-                                }
-                            }
-                            break;
-                        case var _ when "10 Eyetems" == iteminfo.ItemName:
-                            SetDisplayItem(APModel, "You Got 10 Eyetems", "Don't Spend Them All in One Place");
-                            break;
-                    }
-                }
-                
-            }
-            else
-            {
-                Core.SetDisplayItem(Core.APModel, $"You Found: {iteminfo.ItemDisplayName}", $"For: {iteminfo.Player.Name}");
-            }
-        }
-
         public static void LocationDetected(string check_name)
         {
             long id = Core.session.Locations.GetLocationIdFromName(Core.GameName, check_name);
@@ -464,7 +388,8 @@ namespace DemonTidesAP
             if (Core.ScoutedItems.Keys.Contains(id))
             {
                 ScoutedItemInfo iteminfo = Core.ScoutedItems[id];
-                Core.SetDisplayItemFromAPItem(iteminfo);
+                notificationQueue.PushNotification($"You Found {iteminfo.ItemName}", $"For {iteminfo.Player}");
+                
             }
         }
     }
