@@ -103,6 +103,7 @@
 		<Compile Include="Patches\locator\SaveDataManagerLocator.cs" />
 		<Compile Include="Patches\RewardMenuSetPatch.cs" />
 		<Compile Include="Patches\locator\TittleMenuLocator.cs" />
+		<Compile Include="Patches\SetWorldStatePatch.cs" />
 		<Compile Include="Patches\TitleMenuDestroyedPatch.cs" />
 		<Compile Include="Patches\WaterPatch.cs" />
 		<Compile Include="Preferences.cs" />

@@ -13,7 +13,7 @@ using UnityEngine;
 using static MelonLoader.MelonLogger;
 using System.Reflection;
 
-[assembly: MelonInfo(typeof(DemonTidesAP.Core), "DemonTidesAP", "0.1.2", "estradiol-valerate, RobertSPratley, TRPG0", null)]
+[assembly: MelonInfo(typeof(DemonTidesAP.Core), "DemonTidesAP", "0.1.3", "estradiol-valerate, RobertSPratley, TRPG0", null)]
 [assembly: MelonGame("Fabraz", "Demon Tides")]
 
 namespace DemonTidesAP
