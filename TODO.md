@@ -19,7 +19,7 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 ### Items:
 - [ ] 2 Max HP Boosts
 - [x] 3 Talisman slots
-- [ ] Island Unlock
+- [x] Island Unlock
 
 ### Logic Changes:
 - [x] Remove tutorial
@@ -32,14 +32,14 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 
 ### Win Conditions:
 - [ ] Set amount of golden gears
-- [ ] Beat all bosses
+- [x] Beat all bosses
 - [x] Beat Ragnar
-- [ ] Get all gears and complete Vindra's Skies
+- [x] Get all gears and complete Vindra's Skies
 
 ### Other Checks:
-- [ ] Discover Islands (at least for the ones with no checks)
+- [x] Discover Islands (at least for the ones with no checks)
 - [x] Boss fights
-- [ ] Memories
+- [x] Memories
 - [ ] Shop Items
 - [ ] Optional optica shuffle*
 - [ ] Region unlocks (still requires certain amount of gears)
@@ -51,28 +51,28 @@ Things are subject to change. If anyone has suggestions, please let me know in t
 ### Misc Features
 - [ ] In Game Tracker
 - [ ] Add Talismans to logic
-- [ ] Add Death Link
+- [x] Add Death Link
 
 ### v0.2.0 Requirments:
 #### Refactors:
-- [ ] Skip the reward screen on all relevent checks
-- [ ] No longer require randomizer mode to play archipelago
+- [x] Skip the reward screen on all relevent checks
+- [x] No longer require randomizer mode to play archipelago
 
 #### Features:
 - [ ] All win cons implemented 
-- [ ] Locked Islands and Island Unlock Items
-- [ ] Island Discovered Check
+- [x] Locked Islands and Island Unlock Items
+- [x] Island Discovered Check
 - [ ] Variable Starting Health
-- [ ] Memory Checks
+- [x] Memory Checks
 - [ ] In Game Tracker
 - [ ] Add Talismans to logic
-- [ ] Add Death Link
+- [x] Add Death Link
 
 #### Nice To Haves:
-- [ ] Random Starting Island
+- [x] Random Starting Island
 - [ ] Region Unlocks (Check and Item)
 - [ ] Shop Checks
-- [ ] Boss Fight Trigger (Checks and Items)
+- [x] Boss Fight Trigger (Checks and Items)
 
 
 ²Have to find a way to still allow travel to other islands. Potential ways include: Finding runa in the region, automatic fast travel unlock(with at least 1 island to fast travel to) when gear threshold is hit.

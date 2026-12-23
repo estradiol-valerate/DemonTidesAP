@@ -13,7 +13,7 @@ public class BatHelper
 
     public static void AssertBatJumps()
     {
-        Core.BeebzCharacterController.jumping.maxBatJumps = batJumps;
-        Core.BeebzCharacterController.optica.batOpticaConsumed = (batJumps == 0);
+        Core.beebzCharacterController.jumping.maxBatJumps = batJumps;
+        Core.beebzCharacterController.optica.batOpticaConsumed = (batJumps == 0);
     }
 }

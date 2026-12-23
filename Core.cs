@@ -37,12 +37,15 @@ namespace DemonTidesAP
 
 
         public static bool CanUpdate = false;
+        public static bool left_shift_held = false;
+        public static bool right_shift_held = false;
+
 
         public static SaveDataManager saveDataManager;
 
         public static TalismanInformationSectionUI HexUISection;
 
-        public static BeebzCharacterController BeebzCharacterController;
+        public static BeebzCharacterController beebzCharacterController;
 
         public static bool debug_unlocked = true;
 
@@ -62,6 +65,13 @@ namespace DemonTidesAP
         public static List<GearBitZone> GearBitZoneList = new List<GearBitZone>();
 
         public static int TotalSlots;
+
+        public static bool deathLinkRecieved = false;
+
+        public static bool RandomStartingIslandEnabled = false;
+        public static string RandomStartingIslandName = "";
+        public static bool savingRenabled = true;
+        public static bool ActivatingBoss = false;
 
         public static IEnumerator LoadAssetBundle()
         {
@@ -134,16 +144,42 @@ namespace DemonTidesAP
                 }
             }
 
-            if (!CanUpdate || BeebzCharacterController == null) return;
+            if (!CanUpdate || beebzCharacterController == null) return;
 
-            if (Input.GetKeyDown(KeyCode.J) && Debug)
+            if (!titleMenuActive && !savingRenabled && beebzCharacterController.IsGrounded)
+            {
+                saveDataManager.CurrentSaveData.SetWorldState("8b8ded11-4746-4b96-b625-14f8dbf710be", true);
+                savingRenabled = true;
+            }
+
+            if (Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                left_shift_held = true;
+            }
+
+            if (Input.GetKeyDown(KeyCode.RightShift))
+            {
+                right_shift_held = true;
+            }
+
+            if (Input.GetKeyUp(KeyCode.LeftShift))
+            {
+                left_shift_held = false;
+            }
+
+            if (Input.GetKeyUp(KeyCode.RightShift))
+            {
+                right_shift_held = false;
+            }
+
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.J) && Debug)
             {
                 MelonLogger.Msg("testing AP notification");
                 notificationQueue.PushNotification($"<item name {notif_accumulator}>", $"<slot name {notif_accumulator}>");
                 notif_accumulator++;
             }
 
-            if (Input.GetKeyDown(KeyCode.K) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.K) && Debug)
             {
                 debug_unlocked = !debug_unlocked;
                 BatHelper.BatJumps = debug_unlocked ? 1 : 0;
@@ -157,12 +193,12 @@ namespace DemonTidesAP
                 ItemArrowHelper.CanUseArrow = debug_unlocked;
             }
 
-            if (Input.GetKeyDown(KeyCode.L) && Debug) 
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.L) && Debug) 
             {
-                BeebzCharacterController.AddVelocity(new Vector3(0, 100, 0));
+                beebzCharacterController.AddVelocity(new Vector3(0, 100, 0));
             }
 
-            if (Input.GetKeyDown(KeyCode.B) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.B) && Debug)
             {
                 LoggerInstance.Msg("Giving Items.");
                 foreach (ItemData item in PlatformManager.Instance.allItems)
@@ -176,23 +212,23 @@ namespace DemonTidesAP
                 GiveItem("0ebe45b0-fa09-4fb6-aef3-691c2a71de21");
             }
 
-            if (Input.GetKeyDown(KeyCode.Z) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.Z) && Debug)
             {
                 BatHelper.BatJumps = 1 - BatHelper.BatJumps;
                 BatHelper.AssertBatJumps();
             }
 
-            if (Input.GetKeyDown(KeyCode.X) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.X) && Debug)
             {
                 SpinHelper.SpinUnlocked = !SpinHelper.SpinUnlocked;
             }
 
-            if (Input.GetKeyDown(KeyCode.C) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.C) && Debug)
             {
                 SnakeHelper.SnakeUnlocked = !SnakeHelper.SnakeUnlocked;
             }
 
-            if (Input.GetKeyDown(KeyCode.V) && Debug)
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.V) && Debug)
             {
                 BoostHelper.BoostUnlocked = !BoostHelper.BoostUnlocked;
                 BoostHelper.BatBoostUnlocked = !BoostHelper.BatBoostUnlocked;
@@ -200,7 +236,7 @@ namespace DemonTidesAP
             }
 
 
-            if (Input.GetKeyDown(KeyCode.N) && Debug) 
+            if ((left_shift_held || right_shift_held) && Input.GetKeyDown(KeyCode.N) && Debug) 
             {
                 foreach(string key in HexUISection.entries._keys)
                 {
@@ -233,6 +269,8 @@ namespace DemonTidesAP
             UnlockItem unlock = new UnlockItem();
 
             ItemData itemData = platformManager.GetItem(id);
+            string original_locationDescriptionContent = itemData.locationDescriptionContent;
+            itemData.locationDescriptionContent = "AP";
             unlock.data = itemData;
             unlock.Unlock();
 
@@ -244,7 +282,10 @@ namespace DemonTidesAP
             if (ItemIDHelper.NamestoIDs.ContainsKey(ItemName))
             {
                 GiveItem(ItemIDHelper.NamestoIDs[ItemName]);
-            } else
+            } else if (IslandLockingHelper.IsLocked.Keys.Contains(ItemName)) 
+            {
+				IslandLockingHelper.IsLocked[ItemName] = false;
+			} else
             {
                 switch (ItemName)
                 {
@@ -274,8 +315,8 @@ namespace DemonTidesAP
                         break;
                     case var _ when "Talisman Slot" == ItemName:
                         TotalSlots++;
-                        if(SaveDataManager.Instance.CurrentSaveData.TalismanSlotsUnlocked < 5 && SaveDataManager.Instance.CurrentSaveData.TalismanSlotsUnlocked < TotalSlots) 
-                        {SaveDataManager.Instance.CurrentSaveData.TalismanSlotsUnlocked++;}
+                        if (SaveDataManager.Instance.CurrentSaveData.TalismanSlotsUnlocked < 5 && SaveDataManager.Instance.CurrentSaveData.TalismanSlotsUnlocked < TotalSlots)
+                        { SaveDataManager.Instance.CurrentSaveData.TalismanSlotsUnlocked++; }
 
                         break;
                     case var _ when "10 Eyetems" == ItemName:
@@ -392,6 +433,86 @@ namespace DemonTidesAP
                 
             }
         }
+
+        public static void UnlockRegion(Region region)
+        {
+            string id = "";
+            switch(region){
+                case Region.Lokitana:
+                    id = "Level_Ruins_10_Runa";
+                    break;
+                case Region.Shiverbeak:
+                    id = "Narrative_Frigid_1_RunaCannon";
+                    break;
+                case Region.Thunitar:
+                    id = "Narrative_Golden_1_RunaCannon2";
+                    break;
+                case Region.RagnarsCastle:
+                    id = "Level_Special_RagnarCastle";
+                    break;
+                case Region.VindrasSkies:
+                    id = "Level_Special_VindraSkies";
+                    break;
+            }
+
+            saveDataManager.CurrentSaveData.SetWorldState(id, true);
+        }
+
+        public static void OnDeathLinkRecieved()
+        {
+            deathLinkRecieved = true;
+            beebzCharacterController.OnHealthFullyDepleted(new Vector3(0, 0, 0));
+        }
+
+        public static void SendDeathLink()
+        {
+            if (deathLinkRecieved) return;
+
+            if (Core.Debug) Core.Logger.Msg("Death Detected");
+            //TODO: add AP integration
+        }
+
+        public static void UnlockBoss(Boss boss) 
+        {
+            SaveData current_save = saveDataManager.CurrentSaveData;
+            ActivatingBoss = true;
+            switch (boss)
+            {
+                
+                case Boss.Jester:
+                    current_save.SetWorldState("2773652e-19f8-4f80-8d32-218614bf4fce", true);
+                    break;
+
+                case Boss.Tridentarius:
+                    current_save.SetWorldState("Region_FrigidPeaks_85fc6df5-36f4-4628-a6cb-084c958906d3", true);
+                    current_save.SetWorldState("Region_FrigidPeaks_48b34028-ef31-4927-a98c-7e006ee5ffe8", true);
+                    current_save.SetWorldState("Region_FrigidPeaks_c8ec375c-fbaa-4db4-89cb-a1fe116a3c4d", true);
+                    break;
+
+                case Boss.Roc:
+                    current_save.SetWorldState("4ad6679e-6327-4fc0-b018-473648c7314c", true);
+                    break;
+
+            }
+            ActivatingBoss = false;
+        }
+
+    }
+
+    public enum Region
+    {
+        Lokitana,
+        Shiverbeak,
+        Thunitar,
+        RagnarsCastle,
+        VindrasSkies
+    }
+
+    public enum Boss
+    {
+        Jester,
+        Tridentarius,
+        Roc
     }
 }
 

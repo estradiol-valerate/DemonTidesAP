@@ -15,7 +15,7 @@ public static class ChallengeTriggerPatch
     {
         if (!SnakeHelper.SnakeUnlocked)
         {
-            Core.BeebzCharacterController.TransitionToState(CharacterState.Idle);
+            Core.beebzCharacterController.TransitionToState(CharacterState.Idle);
         }
     }
 }
