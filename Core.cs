@@ -13,6 +13,7 @@ using UnityEngine;
 using static MelonLoader.MelonLogger;
 using System.Reflection;
 using UnityEngine.Playables;
+using System.Text;
 
 [assembly: MelonInfo(typeof(DemonTidesAP.Core), "DemonTidesAP", "0.1.2", "estradiol-valerate, RobertSPratley, TRPG0", null)]
 [assembly: MelonGame("Fabraz", "Demon Tides")]
@@ -81,6 +82,7 @@ namespace DemonTidesAP
         public static WorldMapAreaMarkerManager worldMapAreaMarkerManager;
         public static GameMenu gameMenu;
         public static bool game_menu_active = false;
+        public static float correction_factor = 1.0375f;
 
         public static IEnumerator LoadAssetBundle()
         {
@@ -264,16 +266,29 @@ namespace DemonTidesAP
             }
 
             if (gameMenu == null) return;
-            if ((gameMenu.menuOpened != game_menu_active && gameMenu.menuOpened))
+            if ((gameMenu.menuOpened != game_menu_active && gameMenu.menuOpened) && (Connected || Debug))
             {
-                if (worldMapAreaMarkerManager.areaMarkerMap.ContainsKey("a"))
+                foreach(string id in worldMapAreaMarkerManager.areaMarkerMap.Keys)
                 {
-                    worldMapAreaMarkerManager.OnProgressionStateChanged("a", true);
+                    worldMapAreaMarkerManager.OnProgressionStateChanged(id, false);
                 }
-                else
+
+                foreach(string island in TrackerHelper.MarkerData.Keys)
                 {
-                    worldMapAreaMarkerManager.AddAreaMarker("a", new Vector3(0, 0, 0), 100);
+                    string non_special_name = RemoveSpecialCharacters(island); 
+                    if (worldMapAreaMarkerManager.areaMarkerMap.ContainsKey(non_special_name) && TrackerHelper.MarkerActive[island])
+                    {
+                        worldMapAreaMarkerManager.OnProgressionStateChanged(non_special_name, true);
+                    }
+                    else
+                    {
+                        (float x, float y, float r) = TrackerHelper.MarkerData[island];
+                        x = x * correction_factor;
+                        y = y * correction_factor;
+                        worldMapAreaMarkerManager.AddAreaMarker(non_special_name, new Vector3(x, 0, y), r);
+                    }
                 }
+                
             }
             game_menu_active = gameMenu.menuOpened;
         }
@@ -521,28 +536,23 @@ namespace DemonTidesAP
             ActivatingBoss = false;
         }
 
-        public static string MakeAreaMarker(float x, float y, float r)
+        // Source - https://stackoverflow.com/a/1120277
+        // Posted by Guffa, modified by community. See post 'Timeline' for change history
+        // Retrieved 2026-12-26, License - CC BY-SA 3.0
+
+        public static string RemoveSpecialCharacters(string str)
         {
-            WorldMapAreaMarker mam = WorldMapAreaMarker.CreateInstance<WorldMapAreaMarker>();
-            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
-
-            worldMapAreaMarkerManager.globalMarkers.marker.Add(mam);
-            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
-
-            mam.center = new Vector3(x, 0, y);
-            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
-
-            mam.radius = r;
-            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
-
-            string id = mam.GetProgressionID();
-            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
-
-            worldMapAreaMarkerManager.AddAreaMarker(id, mam.center, mam.radius);
-            Logger.Msg($"MakeAreaMarker pointer is null? {mam is null}");
-
-            return id;
+            StringBuilder sb = new StringBuilder();
+            foreach (char c in str)
+            {
+                if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_')
+                {
+                    sb.Append(c);
+                }
+            }
+            return sb.ToString();
         }
+
     }
 
     public enum Region
