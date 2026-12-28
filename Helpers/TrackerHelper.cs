@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -270,103 +271,673 @@ public static class TrackerHelper
     };
 
     public static Dictionary<string, bool> MarkerActive = new()
+    {
+        { "Shipwreck Reef", false },
+        { "Radio Towers FM", false },
+        { "Lokitana Smuggler's Den", false },
+        { "Lofty Highways", false },
+        { "Stacked Outpost", false },
+        { "Sunken Neighborhood", false },
+        { "Industrial Nest", false },
+        { "Split Islands", false },
+        { "Trading Outpost", false },
+        { "Gearserker Junction", false },
+        { "Merchant's Fleet", false },
+        { "Runa's Village", false },
+        { "Crow's Nest", false },
+        { "Vindra's Mills", false },
+        { "Stiltsville Ruins", false },
+        { "Jester's Minery", false },
+        { "Wrecked Fleet", false },
+        { "Jester's Juicery", false },
+        { "Traveling Mask Shop", false },
+        { "Hostile Crow's Nest", false },
+        { "Jester's Leviathan", false },
+        { "Campsite", false },
+        { "Dissolving Tower", false },
+        { "Gravity Well", false },
+        { "Baby Storage", false },
+        { "Shipwreck Twins", false },
+        { "Blessed Optica", false },
+        { "Altar of Hands", false },
+        { "King's Landing", false },
+        { "Slippery Slope", false },
+        { "Shiverbeaks Runa's Cannon", false },
+        { "Tridentarius Gearserkium", false },
+        { "Frosty Bait", false },
+        { "Snowstorm Station", false },
+        { "Red Forest", false },
+        { "Shivering Mask Shop", false },
+        { "Northern Lighthouse", false },
+        { "Kappernian Springs", false },
+        { "Arctic Eden", false },
+        { "Abandoned Barrack", false },
+        { "Optica Festival", false },
+        { "Frostown Ruins", false },
+        { "Dunkelwald", false },
+        { "Lonely Glacier", false },
+        { "Frost Burg", false },
+        { "The Crooked Crow", false },
+        { "Blazing Bonanza", false },
+        { "Giant's Fire", false },
+        { "Logtown", false },
+        { "Freezing Crow's Nest", false },
+        { "Abandoned Home", false },
+        { "Rotund Ice", false },
+        { "Laser Marathon", false },
+        { "Destroyed Crow's Nest", false },
+        { "Night Sight", false },
+        { "Thuintir Runa's Cannon", false },
+        { "Golden Mask Shop", false },
+        { "Aurum Mine", false },
+        { "Fungal Depths", false },
+        { "Skull Sceal", false },
+        { "Uisge Whirlpool", false },
+        { "Sgudal Ruins", false },
+        { "Bhaile Ruins", false },
+        { "Subway Ascension", false },
+        { "Heavenly Aqueducts", false },
+        { "Shroomfall", false },
+        { "Chronia Cyclone", false },
+        { "Dueling Grounds", false },
+        { "Avian Gaol", false },
+        { "Flooded Manachainn", false },
+        { "Slocfall", false },
+        { "Drained Urbs", false },
+        { "Tartar Village", false },
+        { "Golden Inneal", false },
+        { "Golden Crow's Nest", false },
+        { "Crooked Crow's Nest", false },
+        { "DK's Curse", false },
+        { "Twisting Barrels", false },
+        { "Naval Conflict", false },
+        { "Thuintir Smuggler's Den", false },
+        { "Memory Cladh", false },
+        { "Frozen Gears", false }
+    };
+
+    public static Dictionary<string, Func<bool>> CheckLogic = new()
+    {
+        { "Radio Towers FM Radio", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Radio Towers FM Rings", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+
+        { "Smuggler's Den Roof Chest", () => InventoryInfo.Has("Boost") },
+        { "Smuggler's Den Rings", () => true },
+        { "Smuggler's Den Chest Crane", () => InventoryInfo.Has("Boost") },
+
+        { "Lofty Highways Race", () => InventoryInfo.Has("Snake Form") && InventoryInfo.Has("Boost") },
+        { "Lofty Highways Gearserker", () => InventoryInfo.Has("Boost") },
+
+        { "Stacked Outpost Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Stacked Outpost Mr. Mint", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Stacked Outpost Rings", () => true },
+
+        { "Sunken Neighborhood Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Sunken Neighborhood Mr. Mint", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Sunken Neighborhood Gear Bits", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+
+        { "Industrial nest Chest", () => InventoryInfo.Has("Boost") },
+        { "Industrial nest Kappernian Baby", () => InventoryInfo.Has("Boost") },
+
+        { "Split Islands Chest", () => InventoryInfo.Has("Boost") },
+        { "Split Islands Key Chest", () => InventoryInfo.Has("Boost") },
+        { "Split Islands Goop Crystal", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+
+        { "Trading Outpost Rings", () => true },
+        { "Trading Outpost Chest", () => InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+
+        { "Gearserker Junction Chest", () => InventoryInfo.Has("Boost") },
+        { "Gearserker Junction Gearserker", () => InventoryInfo.Has("Boost") },
+
+        { "Merchant's Fleet Lever Chest", () => true },
+        { "Merchant's Fleet Chest", () => InventoryInfo.Has("Boost") },
+
+        { "Runa's Village Lever Chest", () => true },
+        { "Runa's Village Kappa Baby", () => true },
+
+        { "Vindra's Mills Fix Windmill", () => InventoryInfo.Has("Snake Form") && InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Vindra's Mills Key Chest", () => InventoryInfo.Has("Snake Form") && InventoryInfo.Has("Boost") },
+        { "Vindra's Mills Mr. Mint", () => InventoryInfo.Has("Snake Form") && InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+
+        { "Stiltsville Ruins Rescue Kid", () => true },
+
+        { "Jester's Minery Minery Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Jester's Minery Mr. Mint", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Jester's Minery Rings", () => InventoryInfo.Has("Snake Form") || InventoryInfo.Has("Boost") },
+
+        { "Jester's Juicery Juicery Chest", () => InventoryInfo.Has("Boost") },
+        { "Jester's Juicery Gearserker", () => InventoryInfo.Has("Boost") },
+
+        { "Jester's Leviathan Leviathan Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Jester's Leviathan Gear Bits", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+
+        { "Dissolving Tower Chest", () => InventoryInfo.Has("Boost") },
+        { "Gravity Well Chest", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+
+        { "Baby Storage Kappa Baby", () => InventoryInfo.Has("Boost") },
+        { "Shipwreck Twins Combat", () => InventoryInfo.Has("Boost") },
+
+        { "Blessed Optica Chest", () => InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Boost") },
+        { "Blessed Optica Mr. Mint", () => InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Boost") },
+        { "Blessed Optica Key Chest", () => InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Boost") },
+
+        { "Altar of Hands Chest", () => true },
+
+        { "Jester", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Slippery Slope Rings", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+
+        { "Tridentarius Gearserkium Mr. Mint", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+        { "Tridentarius Gearserkium Gearserker", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+
+        { "Frosty Bait Chest", () => InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Frosty Bait Rings", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Frosty Bait Gear Bits", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+
+        { "Snowstorm Station Mr. Mint", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+        { "Snowstorm Station Gear Bits", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+
+        { "Red Forest Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+        { "Red Forest Drone", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+        { "Red Forest Kappa Baby", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+
+        { "Kappernian Springs Chest", () => InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Kappernian Springs Save All Babies", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") && InventoryInfo.Has("Snake Form") },
+
+        { "Arctic Eden Chest", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Snake Form") },
+        { "Arctic Eden Rings", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Snake Form") },
+
+        { "Abandoned Barrack Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+
+        { "Optica Festival Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+        { "Optica Festival Mr. Mint", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") && InventoryInfo.Has("Bat Form") },
+
+        { "Frostown Ruins Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+        { "Frostown Ruins Mr. Mint", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+        { "Frostown Ruins Gearserker", () => InventoryInfo.Has("Boost") },
+
+        { "Dunkelwald Creature Chest", () => InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Dunkelwald Orange Chest", () => InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Dunkelwald Mr. Mint", () => InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Dunkelwald Rings", () => InventoryInfo.Has("Boost") },
+
+        { "Lonely Glacier Radio", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+        { "Lonely Glacier Drone", () => InventoryInfo.Has("Boost") },
+
+        { "Frost Burg Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+        { "Frost Burg Rings", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") && InventoryInfo.Has("Snake Form") },
+        { "Frost Burg Kappa Baby", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+
+        { "The Crooked Crow Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+
+        { "Blazing Bonanza Rings", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Blazing Bonanza Kappa Baby", () => true },
+
+        { "Giant's Fire Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Giant's Fire Drone Rings", () => true },
+
+        { "Logtown High Chest", () => InventoryInfo.Has("Bat Form") },
+        { "Logtown Well Chest", () => true },
+
+        { "Rotund Ice Rings", () => InventoryInfo.Has("Spin Form") || (InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form")) },
+
+        { "Laser Marathon Laser Challenge", () => true },
+        { "Night Sight Chest", () => true },
+
+        { "Frozen Gears Gearserker", () => InventoryInfo.Has("Boost") },
+        { "Tridentarius", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+
+        { "Aurum Mine Chest", () => true },
+        { "Aurum Mine Mr. Mint", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Aurum Mine Rat", () => true },
+
+        { "Fungal Depths Surface Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Fungal Depths Altar Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Fungal Depths Ghost", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Spin Form") },
+
+        { "Skull Sceal Chest", () => InventoryInfo.Has("Boost") },
+        { "Skull Sceal Combat", () => InventoryInfo.Has("Boost") },
+        { "Skull Sceal Gear Bits", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+
+        { "Uisge Whirlpool Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+        { "Uisge Whirlpool Gear Bits", () => true },
+
+        { "Sgudal Ruins Rings", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Snake Form") },
+        { "Sgudal Ruins Mr. Mint", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+        { "Sgudal Ruins Kappa Baby", () => true },
+
+        { "Bhaile Ruins Peak Chest", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+        { "Bhaile Ruins Building Chest", () => InventoryInfo.Has("Boost") },
+        { "Bhaile Ruins Gearserker", () => InventoryInfo.Has("Boost") },
+
+        { "Subway Ascension Race", () => InventoryInfo.Has("Snake Form") && InventoryInfo.Has("Bat Form") },
+        { "Subway Ascension Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Snake Form") && InventoryInfo.Has("Bat Form") },
+
+        { "Heavenly Aqueducts Mr. Mint", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") && InventoryInfo.Has("Snake Form") },
+        { "Heavenly Aqueducts Gear Bits", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") && InventoryInfo.Has("Snake Form") },
+
+        { "Shroomfall Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+        { "Shroomfall Mr. Mint", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+        { "Shroomfall Rat", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+
+        { "Chronia Cyclone Chest", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+
+        { "Avian Gaol Free Lokians", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+        { "Avian Gaol Mr. Mint", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+        { "Avian Gaol Gearserker", () => InventoryInfo.Has("Boost") },
+
+        { "Flooded Manachainn Bells", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") && InventoryInfo.Has("Spin Form") },
+        { "Flooded Manachainn Kappa Baby", () => true },
+
+        { "Slocfall Ghost", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+        { "Drained Urbs Gear Bits", () => InventoryInfo.Has("Boost") && InventoryInfo.Has("Bat Form") },
+        { "Drained Urbs Rat", () => InventoryInfo.Has("Boost") },
+
+        { "Tartar Village Combat", () => InventoryInfo.Has("Boost") },
+        { "Tartar Village Kappa Baby", () => InventoryInfo.Has("Boost") || InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form") },
+
+        { "Golden Inneal Gearserker", () => InventoryInfo.Has("Boost") },
+
+        { "DK's Curse Chest", () => InventoryInfo.Has("Bat Form") },
+
+        { "Twisting Barrels Chest", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) },
+
+        { "Roc", () => InventoryInfo.Has("Boost") && (InventoryInfo.Has("Bat Form") || InventoryInfo.Has("Spin Form")) }
+    };
+
+    public static Dictionary<string, Dictionary<string, Dictionary<string, Func<bool>>>> CheckStructure = new()
+    {
+        ["Lokitana"] = new()
+        {
+            ["Shipwreck Reef"] = new(),
+            ["Lokitana Smuggler's Den"] = GetChecks(
+            "Smuggler's Den Roof Chest",
+            "Smuggler's Den Rings",
+            "Smuggler's Den Chest Crane"
+        ),
+            ["Radio Towers FM"] = GetChecks(
+            "Radio Towers FM Radio",
+            "Radio Towers FM Rings"
+        ),
+            ["Lofty Highways"] = GetChecks(
+            "Lofty Highways Race",
+            "Lofty Highways Gearserker"
+        ),
+            ["Stacked Outpost"] = GetChecks(
+            "Stacked Outpost Chest",
+            "Stacked Outpost Mr. Mint",
+            "Stacked Outpost Rings"
+        ),
+            ["Sunken Neighborhood"] = GetChecks(
+            "Sunken Neighborhood Chest",
+            "Sunken Neighborhood Mr. Mint",
+            "Sunken Neighborhood Gear Bits"
+        ),
+            ["Industrial Nest"] = GetChecks(
+            "Industrial nest Chest",
+            "Industrial nest Kappernian Baby"
+        ),
+            ["Split Islands"] = GetChecks(
+            "Split Islands Chest",
+            "Split Islands Key Chest",
+            "Split Islands Goop Crystal"
+        ),
+            ["Trading Outpost"] = GetChecks(
+            "Trading Outpost Rings",
+            "Trading Outpost Chest"
+        ),
+            ["Gearserker Junction"] = GetChecks(
+            "Gearserker Junction Chest",
+            "Gearserker Junction Gearserker"
+        ),
+            ["Merchant's Fleet"] = GetChecks(
+            "Merchant's Fleet Lever Chest",
+            "Merchant's Fleet Chest"
+        ),
+            ["Runa's Village"] = GetChecks(
+            "Runa's Village Lever Chest",
+            "Runa's Village Kappa Baby"
+        ),
+            ["Crow's Nest"] = new(),
+            ["Vindra's Mills"] = GetChecks(
+            "Vindra's Mills Fix Windmill",
+            "Vindra's Mills Key Chest",
+            "Vindra's Mills Mr. Mint"
+        ),
+            ["Stiltsville Ruins"] = GetChecks(
+            "Stiltsville Ruins Rescue Kid"
+        ),
+            ["Jester's Minery"] = GetChecks(
+            "Jester's Minery Minery Chest",
+            "Jester's Minery Mr. Mint",
+            "Jester's Minery Rings",
+            "Jester"
+        ),
+            ["Wrecked Fleet"] = new(),
+            ["Jester's Juicery"] = GetChecks(
+            "Jester's Juicery Juicery Chest",
+            "Jester's Juicery Gearserker",
+            "Jester"
+        ),
+            ["Traveling Mask Shop"] = new(),
+            ["Hostile Crow's Nest"] = new(),
+            ["Jester's Leviathan"] = GetChecks(
+            "Jester's Leviathan Leviathan Chest",
+            "Jester's Leviathan Gear Bits",
+            "Jester"
+        ),
+            ["Campsite"] = new(),
+            ["Dissolving Tower"] = GetChecks(
+            "Dissolving Tower Chest"
+        ),
+            ["Gravity Well"] = GetChecks(
+            "Gravity Well Chest"
+        ),
+            ["Baby Storage"] = GetChecks(
+            "Baby Storage Kappa Baby"
+        ),
+            ["Shipwreck Twins"] = GetChecks(
+            "Shipwreck Twins Combat"
+        ),
+            ["Blessed Optica"] = GetChecks(
+            "Blessed Optica Chest",
+            "Blessed Optica Mr. Mint",
+            "Blessed Optica Key Chest"
+        ),
+            ["Altar of Hands"] = GetChecks(
+            "Altar of Hands Chest"
+        ),
+            ["King's Landing"] = new()
+        },
+
+        ["Shiverbeaks"] = new()
+        {
+            ["Slippery Slope"] = GetChecks("Slippery Slope Rings"),
+            ["Shiverbeaks Runa's Cannon"] = new(),
+            ["Tridentarius Gearserkium"] = GetChecks(
+            "Tridentarius Gearserkium Mr. Mint",
+            "Tridentarius Gearserkium Gearserker"
+        ),
+            ["Frosty Bait"] = GetChecks(
+            "Frosty Bait Chest",
+            "Frosty Bait Rings",
+            "Frosty Bait Gear Bits"
+        ),
+            ["Snowstorm Station"] = GetChecks(
+            "Snowstorm Station Mr. Mint",
+            "Snowstorm Station Gear Bits"
+        ),
+            ["Red Forest"] = GetChecks(
+            "Red Forest Chest",
+            "Red Forest Drone",
+            "Red Forest Kappa Baby"
+        ),
+            ["Shivering Mask Shop"] = new(),
+            ["Northern Lighthouse"] = new(),
+            ["Kappernian Springs"] = GetChecks(
+            "Kappernian Springs Chest",
+            "Kappernian Springs Save All Babies"
+        ),
+            ["Arctic Eden"] = GetChecks(
+            "Arctic Eden Chest",
+            "Arctic Eden Rings"
+        ),
+            ["Abandoned Barrack"] = GetChecks("Abandoned Barrack Chest"),
+            ["Optica Festival"] = GetChecks(
+            "Optica Festival Chest",
+            "Optica Festival Mr. Mint"
+        ),
+            ["Frostown Ruins"] = GetChecks(
+            "Frostown Ruins Chest",
+            "Frostown Ruins Mr. Mint",
+            "Frostown Ruins Gearserker"
+        ),
+            ["Dunkelwald"] = GetChecks(
+            "Dunkelwald Creature Chest",
+            "Dunkelwald Orange Chest",
+            "Dunkelwald Mr. Mint",
+            "Dunkelwald Rings"
+        ),
+            ["Lonely Glacier"] = GetChecks(
+            "Lonely Glacier Radio",
+            "Lonely Glacier Drone"
+        ),
+            ["Frost Burg"] = GetChecks(
+            "Frost Burg Chest",
+            "Frost Burg Rings",
+            "Frost Burg Kappa Baby"
+        ),
+            ["The Crooked Crow"] = GetChecks("The Crooked Crow Chest"),
+            ["Blazing Bonanza"] = GetChecks(
+            "Blazing Bonanza Rings",
+            "Blazing Bonanza Kappa Baby"
+        ),
+            ["Giant's Fire"] = GetChecks(
+            "Giant's Fire Chest",
+            "Giant's Fire Drone Rings"
+        ),
+            ["Logtown"] = GetChecks(
+            "Logtown High Chest",
+            "Logtown Well Chest"
+        ),
+            ["Freezing Crow's Nest"] = new(),
+            ["Abandoned Home"] = new(),
+            ["Rotund Ice"] = GetChecks("Rotund Ice Rings"),
+            ["Laser Marathon"] = GetChecks("Laser Marathon Laser Challenge"),
+            ["Destroyed Crow's Nest"] = new(),
+            ["Night Sight"] = GetChecks("Night Sight Chest"),
+            ["Frozen Gears"] = GetChecks("Frozen Gears Gearserker"),
+            ["Tridentarius"] = GetChecks("Tridentarius")
+        },
+
+        ["Thuintir"] = new()
+        {
+            ["Thuintir Runa's Cannon"] = new(),
+            ["Golden Mask Shop"] = new(),
+            ["Aurum Mine"] = GetChecks(
+            "Aurum Mine Chest",
+            "Aurum Mine Mr. Mint",
+            "Aurum Mine Rat"
+        ),
+            ["Fungal Depths"] = GetChecks(
+            "Fungal Depths Surface Chest",
+            "Fungal Depths Altar Chest",
+            "Fungal Depths Ghost"
+        ),
+            ["Skull Sceal"] = GetChecks(
+            "Skull Sceal Chest",
+            "Skull Sceal Combat",
+            "Skull Sceal Gear Bits"
+        ),
+            ["Uisge Whirlpool"] = GetChecks(
+            "Uisge Whirlpool Chest",
+            "Uisge Whirlpool Gear Bits"
+        ),
+            ["Sgudal Ruins"] = GetChecks(
+            "Sgudal Ruins Rings",
+            "Sgudal Ruins Mr. Mint",
+            "Sgudal Ruins Kappa Baby"
+        ),
+            ["Bhaile Ruins"] = GetChecks(
+            "Bhaile Ruins Peak Chest",
+            "Bhaile Ruins Building Chest",
+            "Bhaile Ruins Gearserker"
+        ),
+            ["Subway Ascension"] = GetChecks(
+            "Subway Ascension Race",
+            "Subway Ascension Chest"
+        ),
+            ["Heavenly Aqueducts"] = GetChecks(
+            "Heavenly Aqueducts Mr. Mint",
+            "Heavenly Aqueducts Gear Bits"
+        ),
+            ["Shroomfall"] = GetChecks(
+            "Shroomfall Chest",
+            "Shroomfall Mr. Mint",
+            "Shroomfall Rat"
+        ),
+            ["Chronia Cyclone"] = GetChecks("Chronia Cyclone Chest"),
+            ["Dueling Grounds"] = GetChecks("Roc"),
+            ["Avian Gaol"] = GetChecks(
+            "Avian Gaol Free Lokians",
+            "Avian Gaol Mr. Mint",
+            "Avian Gaol Gearserker"
+        ),
+            ["Flooded Manachainn"] = GetChecks(
+            "Flooded Manachainn Bells",
+            "Flooded Manachainn Kappa Baby"
+        ),
+            ["Slocfall"] = GetChecks("Slocfall Ghost"),
+            ["Drained Urbs"] = GetChecks(
+            "Drained Urbs Gear Bits",
+            "Drained Urbs Rat"
+        ),
+            ["Tartar Village"] = GetChecks(
+            "Tartar Village Combat",
+            "Tartar Village Kappa Baby"
+        ),
+            ["Golden Inneal"] = GetChecks("Golden Inneal Gearserker"),
+            ["Golden Crow's Nest"] = new(),
+            ["Crooked Crow's Nest"] = new(),
+            ["DK's Curse"] = GetChecks("DK's Curse Chest"),
+            ["Twisting Barrels"] = GetChecks("Twisting Barrels Chest"),
+            ["Naval Conflict"] = new(),
+            ["Thuintir Smuggler's Den"] = new(),
+            ["Memory Cladh"] = new()
+        },
+    };
+
+    public static List<RegionInfo> Regions = new List<RegionInfo>();
+    public static List<IslandInfo> Islands = new List<IslandInfo>();
+    public static Dictionary<string, CheckInfo> Checks = new Dictionary<string, CheckInfo>();
+    public static bool Initialized = false;
+
+    private static Dictionary<string, Func<bool>> GetChecks(params string[] names)
+    {
+        return names.ToDictionary(
+            name => name,
+            name => CheckLogic[name]
+        );
+    }
+
+    public static void Initialize()
+    {
+        foreach(string region in CheckStructure.Keys)
+        {
+            RegionInfo region_info = new RegionInfo(region);
+            Regions.Add(region_info);
+            foreach(string island in CheckStructure[region].Keys)
+            {
+                IslandInfo island_info = new IslandInfo(island);
+                Islands.Add(island_info);
+                foreach (string check in CheckStructure[region][island].Keys)
+                {
+                    CheckInfo check_info = new CheckInfo(check, island_info, region_info);
+                    Checks[check] = check_info;
+                    check_info.CheckStatus();
+                }
+            }
+        }
+        Initialized = true;
+        if (Core.Debug) Core.Logger.Msg("Tracker Initialization Complete");
+    }
+
+    public static void AddItem(string item_name)
+    {
+        if (!Initialized || !InventoryInfo.Inventory.ContainsKey(item_name)) return;
+        InventoryInfo.Inventory[item_name] += 1;
+        foreach(CheckInfo check in Checks.Values)
+        {
+            if(check.check_state == CheckState.Cant) check.CheckStatus();
+        }
+    }
+
+    public static void CheckCompleted(string check_name)
+    {
+        if (!Initialized || !Checks.ContainsKey(check_name)) return;
+        CheckInfo check = Checks[check_name];
+        check.CheckDone();
+        IslandInfo island = check.Island;
+        bool still_available_checks = false;
+        foreach(CheckInfo inst_check in island.check_list)
+        {
+            if(inst_check.check_state == CheckState.Able)
+            {
+                still_available_checks = true;
+                break;
+            }
+        }
+        MarkerActive[island.Name] = still_available_checks;
+    }
+}
+
+
+public class RegionInfo
 {
-    { "Shipwreck Reef", true },
-    { "Radio Towers FM", true },
-    { "Lokitana Smuggler's Den", true },
-    { "Lofty Highways", true },
-    { "Stacked Outpost", true },
-    { "Sunken Neighborhood", true },
-    { "Industrial Nest", true },
-    { "Split Islands", true },
-    { "Trading Outpost", true },
-    { "Gearserker Junction", true },
-    { "Merchant's Fleet", true },
-    { "Runa's Village", true },
-    { "Crow's Nest", true },
-    { "Vindra's Mills", true },
-    { "Stiltsville Ruins", true },
-    { "Jester's Minery", true },
-    { "Wrecked Fleet", true },
-    { "Jester's Juicery", true },
-    { "Traveling Mask Shop", true },
-    { "Hostile Crow's Nest", true },
-    { "Jester's Leviathan", true },
-    { "Campsite", true },
-    { "Dissolving Tower", true },
-    { "Gravity Well", true },
-    { "Baby Storage", true },
-    { "Shipwreck Twins", true },
-    { "Blessed Optica", true },
-    { "Altar of Hands", true },
-    { "King's Landing", true },
-    { "Slippery Slope", true },
-    { "Shiverbeaks Runa's Cannon", true },
-    { "Tridentarius Gearserkium", true },
-    { "Frosty Bait", true },
-    { "Snowstorm Station", true },
-    { "Red Forest", true },
-    { "Shivering Mask Shop", true },
-    { "Northern Lighthouse", true },
-    { "Kappernian Springs", true },
-    { "Arctic Eden", true },
-    { "Abandoned Barrack", true },
-    { "Optica Festival", true },
-    { "Frostown Ruins", true },
-    { "Dunkelwald", true },
-    { "Lonely Glacier", true },
-    { "Frost Burg", true },
-    { "The Crooked Crow", true },
-    { "Blazing Bonanza", true },
-    { "Giant's Fire", true },
-    { "Logtown", true },
-    { "Freezing Crow's Nest", true },
-    { "Abandoned Home", true },
-    { "Rotund Ice", true },
-    { "Laser Marathon", true },
-    { "Destroyed Crow's Nest", true },
-    { "Night Sight", true },
-    { "Thuintir Runa's Cannon", true },
-    { "Golden Mask Shop", true },
-    { "Aurum Mine", true },
-    { "Fungal Depths", true },
-    { "Skull Sceal", true },
-    { "Uisge Whirlpool", true },
-    { "Sgudal Ruins", true },
-    { "Bhaile Ruins", true },
-    { "Subway Ascension", true },
-    { "Heavenly Aqueducts", true },
-    { "Shroomfall", true },
-    { "Chronia Cyclone", true },
-    { "Dueling Grounds", true },
-    { "Avian Gaol", true },
-    { "Flooded Manachainn", true },
-    { "Slocfall", true },
-    { "Drained Urbs", true },
-    { "Tartar Village", true },
-    { "Golden Inneal", true },
-    { "Golden Crow's Nest", true },
-    { "Crooked Crow's Nest", true },
-    { "DK's Curse", true },
-    { "Twisting Barrels", true },
-    { "Naval Conflict", true },
-    { "Thuintir Smuggler's Den", true },
-    { "Memory Cladh", true },
-    { "Frozen Gears", true }
-};
+    public string Name { get; set; }
+    public Func<bool> logic;
+
+    public RegionInfo(string name)
+    {
+        Name = name;
+        logic = () => { return InventoryInfo.Has($"Golden Gear:{SettingHelper.RegionGearCount[name]}"); };
+        //Core.Logger.Msg($"Golden Gear:{SettingHelper.RegionGearCount[name]}");
+    }
 }
 
 public class IslandInfo
 {
     public string Name { get; set; }
-    public List<CheckInfo> Checks = new List<CheckInfo>();
+    public Func<bool> logic;
+    public List<CheckInfo> check_list = new List<CheckInfo>();
+
+    public IslandInfo(string name)
+    {
+        Name = name;
+        if (SettingHelper.SettingActive["Island Locking"])
+        {
+            logic = () => { return InventoryInfo.Has($"{name} Unlocked"); };
+        } else
+        {
+            logic = () => { return true; };
+        }
+    }
 }
 
 public class CheckInfo
 {
     public string Name { get; set; }
-    //public bool CanDoCheck(InventoryInfo inventoryInfo);
+    public Func<bool> logic;
+    public IslandInfo Island;
+    public RegionInfo Region;
+    public CheckState check_state = CheckState.Cant;
+    
+    public CheckInfo(string name, IslandInfo island_info, RegionInfo region_info)
+    {
+        Name = name;
+        Island = island_info;
+        Region = region_info;
+        logic = TrackerHelper.CheckStructure[Region.Name][Island.Name][Name];
+        Island.check_list.Add(this);
+    }
 
+    public void CheckStatus()
+    {
+        Core.Logger.Msg("In CheckStatus");
+        if(check_state == CheckState.Cant && logic.Invoke() && Island.logic.Invoke() && Region.logic.Invoke())
+        {
+            check_state = CheckState.Able;
+        }
+
+        if(check_state == CheckState.Able)
+        {
+            TrackerHelper.MarkerActive[Island.Name] = true;
+        }
+    }
+
+    public void CheckDone()
+    {
+        check_state = CheckState.Done;
+    }
 }
 
 public static class InventoryInfo
@@ -380,18 +951,34 @@ public static class InventoryInfo
         { "Golden Gear", 0 }
     };
 
-    public static bool CheckItem(string item_tag)
+    public static bool Has(string item_tag)
     {
-        if (!Inventory.ContainsKey(item_tag)) return false;
+        Core.Logger.Msg($"In Has: \"{item_tag}\", {item_tag.Contains(':')}");
 
-        if (item_tag.Contains(":"))
+        if (item_tag.Contains(':'))
         {
+            Core.Logger.Msg("Im here 1");
             string[] data = item_tag.Split(':');
+            Core.Logger.Msg("Im here 2");
             string item_name = data[0];
+            Core.Logger.Msg("Im here 3");
+            if (!Inventory.ContainsKey(item_name)) return false;
+            Core.Logger.Msg("Im here 4");
             int item_amount = int.Parse(data[1]);
+            Core.Logger.Msg("Im here 5");
+            Core.Logger.Msg($"data parsed: \"{item_name}\", \"{item_amount}\"");
+            Core.Logger.Msg("Im here 6");
             return Inventory[item_name] >= item_amount;
         }
 
+        if (!Inventory.ContainsKey(item_tag)) return false;
         return Inventory[item_tag] > 0;
     }
+}
+
+public enum CheckState
+{
+    Cant,
+    Able,
+    Done
 }

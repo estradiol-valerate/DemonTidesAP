@@ -91,6 +91,7 @@
 		<Compile Include="Helpers\LocationsIDHelper.cs" />
 		<Compile Include="Helpers\ModelHelper.cs" />
 		<Compile Include="Helpers\NotificationQueue.cs" />
+		<Compile Include="Helpers\SettingHelper.cs" />
 		<Compile Include="Helpers\SnakeHelper.cs" />
 		<Compile Include="Helpers\SpinHelper.cs" />
 		<Compile Include="Helpers\TrackerHelper.cs" />

@@ -266,7 +266,7 @@ namespace DemonTidesAP
             }
 
             if (gameMenu == null) return;
-            if ((gameMenu.menuOpened != game_menu_active && gameMenu.menuOpened) && (Connected || Debug))
+            if ((gameMenu.menuOpened != game_menu_active && gameMenu.menuOpened) && (Connected || Debug) && TrackerHelper.Initialized)
             {
                 foreach(string id in worldMapAreaMarkerManager.areaMarkerMap.Keys)
                 {
@@ -275,8 +275,10 @@ namespace DemonTidesAP
 
                 foreach(string island in TrackerHelper.MarkerData.Keys)
                 {
-                    string non_special_name = RemoveSpecialCharacters(island); 
-                    if (worldMapAreaMarkerManager.areaMarkerMap.ContainsKey(non_special_name) && TrackerHelper.MarkerActive[island])
+                    string non_special_name = RemoveSpecialCharacters(island);
+                    if (!TrackerHelper.MarkerActive[island]) continue;
+
+                    if (worldMapAreaMarkerManager.areaMarkerMap.ContainsKey(non_special_name))
                     {
                         worldMapAreaMarkerManager.OnProgressionStateChanged(non_special_name, true);
                     }
@@ -313,6 +315,7 @@ namespace DemonTidesAP
 
         public static void GiveAPItem(string ItemName)
         {
+            TrackerHelper.AddItem(ItemName);
             if (ItemIDHelper.NamestoIDs.ContainsKey(ItemName))
             {
                 GiveItem(ItemIDHelper.NamestoIDs[ItemName]);
@@ -467,6 +470,7 @@ namespace DemonTidesAP
             if (Core.Debug) Logger.Msg($"Check Detected: {check_name}");
 
             if(!Connected) return;
+            TrackerHelper.CheckCompleted(check_name);
             long id = Core.session.Locations.GetLocationIdFromName(Core.GameName, check_name);
             if (id == -1) return;
 
@@ -483,7 +487,7 @@ namespace DemonTidesAP
                 case Region.Shiverbeak:
                     id = "Narrative_Frigid_1_RunaCannon";
                     break;
-                case Region.Thunitar:
+                case Region.Thuintir:
                     id = "Narrative_Golden_1_RunaCannon2";
                     break;
                 case Region.RagnarsCastle:
@@ -559,7 +563,7 @@ namespace DemonTidesAP
     {
         Lokitana,
         Shiverbeak,
-        Thunitar,
+        Thuintir,
         RagnarsCastle,
         VindrasSkies
     }
