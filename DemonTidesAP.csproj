@@ -15,62 +15,62 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
 	<ItemGroup>
-	  <EmbeddedResource Remove="Patches\Tests\**" />
-	  <None Remove="Patches\Tests\**" />
+		<EmbeddedResource Remove="Patches\Tests\**" />
+		<None Remove="Patches\Tests\**" />
 	</ItemGroup>
 
-	<ItemGroup> 
-	  <Reference Include="0Harmony">
-	    <HintPath>lib\0Harmony.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Assembly-CSharp">
-	    <HintPath>lib\Assembly-CSharp.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Il2CppInterop.Common">
-	    <HintPath>lib\Il2CppInterop.Common.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Il2CppInterop.Runtime">
-	    <HintPath>lib\Il2CppInterop.Runtime.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Il2Cppmscorlib">
-	    <HintPath>lib\Il2Cppmscorlib.dll</HintPath>
-	  </Reference>
-	  <Reference Include="MelonLoader">
-	    <HintPath>lib\MelonLoader.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Unity.Addressables">
-	    <HintPath>lib\Unity.Addressables.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Unity.ResourceManager">
-	    <HintPath>lib\Unity.ResourceManager.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine">
-	    <HintPath>lib\UnityEngine.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.AnimationModule">
-	    <HintPath>lib\UnityEngine.AnimationModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.CoreModule">
-	    <HintPath>lib\UnityEngine.CoreModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.InputLegacyModule">
-	    <HintPath>lib\UnityEngine.InputLegacyModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.InputModule">
-		<HintPath>lib\UnityEngine.InputModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.UI">
-	    <HintPath>lib\UnityEngine.UI.dll</HintPath>
-	  </Reference>
-      <Reference Include="Unity.TextMeshPro">
-		<HintPath>lib\Unity.TextMeshPro.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.AssetBundleModule">
-		<HintPath>lib\UnityEngine.AssetBundleModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.UIModule">
-		<HintPath>lib\UnityEngine.UIModule.dll</HintPath>
-	  </Reference>
+	<ItemGroup>
+		<Reference Include="0Harmony">
+			<HintPath>lib\0Harmony.dll</HintPath>
+		</Reference>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>lib\Assembly-CSharp.dll</HintPath>
+		</Reference>
+		<Reference Include="Il2CppInterop.Common">
+			<HintPath>lib\Il2CppInterop.Common.dll</HintPath>
+		</Reference>
+		<Reference Include="Il2CppInterop.Runtime">
+			<HintPath>lib\Il2CppInterop.Runtime.dll</HintPath>
+		</Reference>
+		<Reference Include="Il2Cppmscorlib">
+			<HintPath>lib\Il2Cppmscorlib.dll</HintPath>
+		</Reference>
+		<Reference Include="MelonLoader">
+			<HintPath>lib\MelonLoader.dll</HintPath>
+		</Reference>
+		<Reference Include="Unity.Addressables">
+			<HintPath>lib\Unity.Addressables.dll</HintPath>
+		</Reference>
+		<Reference Include="Unity.ResourceManager">
+			<HintPath>lib\Unity.ResourceManager.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine">
+			<HintPath>lib\UnityEngine.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine.AnimationModule">
+			<HintPath>lib\UnityEngine.AnimationModule.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>lib\UnityEngine.CoreModule.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine.InputLegacyModule">
+			<HintPath>lib\UnityEngine.InputLegacyModule.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine.InputModule">
+			<HintPath>lib\UnityEngine.InputModule.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine.UI">
+			<HintPath>lib\UnityEngine.UI.dll</HintPath>
+		</Reference>
+		<Reference Include="Unity.TextMeshPro">
+			<HintPath>lib\Unity.TextMeshPro.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine.AssetBundleModule">
+			<HintPath>lib\UnityEngine.AssetBundleModule.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine.UIModule">
+			<HintPath>lib\UnityEngine.UIModule.dll</HintPath>
+		</Reference>
 	</ItemGroup>
 
 	<PropertyGroup>
@@ -100,6 +100,10 @@
 		<Compile Include="Patches\CheckDetection\ChallengesCompleteChallengePatch.cs" />
 		<Compile Include="Patches\CheckDetection\ChestOpenPatch.cs" />
 		<Compile Include="ConnectMenu.cs" />
+		<Compile Include="Patches\CheckDetection\SetWorldStatePatch.cs" />
+		<Compile Include="Patches\CheckDetection\MemoryCheckDetection.cs" />
+		<Compile Include="Patches\CheckDetection\VindraPatch.cs" />
+		<Compile Include="Patches\IslandLockerPatch.cs" />
 		<Compile Include="Patches\locator\BeebzCharacterControllerLocator.cs" />
 		<Compile Include="Patches\locator\GearBitZoneDestroyed.cs" />
 		<Compile Include="Patches\locator\GearBitZoneLocator.cs" />
@@ -111,18 +115,18 @@
 		<Compile Include="Patches\RandomStartingIsland.cs" />
 		<Compile Include="Patches\RewardMenuSetPatch.cs" />
 		<Compile Include="Patches\locator\TittleMenuLocator.cs" />
-		<Compile Include="Patches\SetWorldStatePatch.cs" />
 		<Compile Include="Patches\TitleMenuDestroyedPatch.cs" />
 		<Compile Include="Patches\UnlockItemUnlockPatch.cs" />
 		<Compile Include="Patches\WaterPatch.cs" />
+		<Compile Include="Patches\CheckDetection\IslandDiscoveredPatch.cs" />
 		<Compile Include="Preferences.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
+		<PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
 	</ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-	  <Exec Command="copy &quot;%25USERPROFILE%25\source\repos\DemonTidesAP\bin\Debug\net6.0\DemonTidesAP.dll&quot; &quot;C:\Program Files (x86)\Steam\steamapps\common\Demon Tides\Mods&quot;&#xD;&#xA;&#xD;&#xA;start steam://rungameid/APP_ID/2585890" />
+		<Exec Command="copy &quot;%25USERPROFILE%25\source\repos\DemonTidesAP\bin\Debug\net6.0\DemonTidesAP.dll&quot; &quot;C:\Program Files (x86)\Steam\steamapps\common\Demon Tides\Mods&quot;&#xD;&#xA;&#xD;&#xA;start steam://rungameid/APP_ID/2585890" />
 	</Target>
 </Project>
