@@ -203,7 +203,7 @@ namespace DemonTidesAP
                 LoggerInstance.Msg("Giving Items.");
                 foreach (ItemData item in PlatformManager.Instance.allItems)
                 {
-                    if (item.nameContent == "Golden Gear")
+                    if (item.nameContent == "Golden Gear" || item.name.Contains("Talisman"))
                     {
                         GiveItem(item.internalId);
                     }
